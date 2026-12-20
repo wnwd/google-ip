@@ -1,0 +1,8 @@
+This image packages ip-reanchor from https://github.com/alexliyu7352/google_ip
+(pinned commit afd275bea1f83f8bef09a9659aa3478c8a04be62), which is an
+independent rewrite of the Google module of hotyue/IP-Sentinel
+(https://github.com/hotyue/IP-Sentinel). Region anchors and seed keyword
+lists are derived from IP-Sentinel data (AGPL-3.0). The Dockerfile,
+entrypoint and packaging in this repository are provided under the same
+AGPL-3.0-or-later terms. Source for everything in the image is available
+from the upstream repositories above plus this packaging repository.

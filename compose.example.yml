@@ -1,0 +1,19 @@
+services:
+  google-ip:
+    image: wnwd/google-ip:latest
+    container_name: google-ip
+    restart: unless-stopped
+    # Region closest to the datacenter; or use --lat/--lon/--gl/--hl.
+    # --ip-version selects which address is fed on dual-stack hosts.
+    # Feeding IPv6 needs network_mode: host (bridge has no IPv6 by default).
+    command: ["loop", "--region", "US-Dallas", "--ip-version", "4"]
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      # REANCHOR_INTERVAL: "1200"
+      # REANCHOR_START_DELAY: "0"
+    volumes:
+      - ./data:/data
+    security_opt:
+      - no-new-privileges:true
+    cpus: 0.5
+    mem_limit: 128m
